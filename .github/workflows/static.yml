@@ -1,0 +1,415 @@
+# Simple workflow for deploying static content to GitHub Pages
+name<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --primary-glow: #8a2be2;
+            --secondary-glow: #00ffcc;
+            --accent-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .logo-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* The Main Logo Shape */
+        .hexagon-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hex {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 4;
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: draw 2.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards,
+                       glow-pulse 2s infinite alternate;
+        }
+
+        /* The Animated Food/Package Icon */
+        .inner-icon {
+            fill: var(--secondary-glow);
+            animation: pop-in 0.8s 1.5s both cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Text Styling */
+        .brand-name {
+            margin-top: 20px;
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .brand-tagline {
+            color: var(--secondary-glow);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes glow-pulse {
+            from { filter: drop-shadow(0 0 5px var(--primary-glow)); }
+            to { filter: drop-shadow(0 0 20px var(--primary-glow)) drop-shadow(0 0 30px var(--secondary-glow)); }
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <div class="hexagon-wrapper">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:var(--primary-glow);stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:var(--secondary-glow);stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                
+                <path class="hex" d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" />
+                
+                <g class="inner-icon">
+                    <rect x="35" y="40" width="30" height="25" rx="2" />
+                    <path d="M35 40 L50 30 L65 40" fill="none" stroke="var(--secondary-glow)" stroke-width="3"/>
+                    <circle cx="50" cy="55" r="3" fill="var(--bg-color)" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="brand-name">VELOCITY</div>
+        <div class="brand-tagline">PICKUP • DROP • EAT</div>
+    </div>
+
+</body>
+</html>
+ Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ನಿಮ್ಮ ಮನೆವರೆಗೆ | Namma Kollegala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            transition: transform 0.2s;
+        }
+
+        .btn-gradient:active {
+            transform: scale(0.95);
+        }
+
+        .section-tab {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .active-tab {
+            background: #f59e0b;
+            color: black;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="pb-10">
+
+    <header class="text-center py-10 px-4">
+        <h1 class="text-5xl font-bold text-amber-500 mb-2">ನಿಮ್ಮ ಮನೆವರೆಗೆ</h1>
+        <p class="text-gray-400 italic">"ರುಚಿಯಾದ ಅಡುಗೆ, ವೇಗವಾದ ಸೇವೆ - ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ"</p>
+    </header>
+
+    <div class="flex justify-center gap-4 mb-8 px-4">
+        <div id="tab-pick" onclick="switchSection('pick')" class="section-tab active-tab flex items-center gap-2 px-6 py-4 rounded-2xl font-bold">
+            <i data-lucide="bike" class="w-6 h-6"></i> Pick & Drop
+        </div>
+        <div id="tab-food" onclick="switchSection('food')" class="section-tab glass-card flex items-center gap-2 px-6 py-4 rounded-2xl font-bold">
+            <i data-lucide="utensils" class="w-6 h-6"></i> Home Food
+        </div>
+    </div>
+
+    <main class="max-w-md mx-auto px-4">
+        
+        <section id="section-pick" class="glass-card p-6 mb-6">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-amber-500 p-3 rounded-full animate-float">
+                    <i data-lucide="package" class="text-black"></i>
+                </div>
+                <h2 class="text-xl font-semibold">Pick & Drop Service</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Pickup Location</label>
+                    <div class="relative">
+                        <input type="text" id="pick-origin" placeholder="Fetching location..." class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 pr-10 outline-none focus:border-amber-500">
+                        <button onclick="getLocation('pick-origin')" class="absolute right-3 top-3 text-amber-500">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Destination</label>
+                    <input type="text" id="pick-dest" placeholder="Where to drop?" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-amber-500">
+                </div>
+
+                <div class="bg-slate-900 p-4 rounded-xl border border-dashed border-amber-500/30">
+                    <p class="text-sm text-gray-400">Estimated Price</p>
+                    <p class="text-2xl font-bold text-amber-500" id="pick-price">₹ --</p>
+                    <p class="text-[10px] text-gray-500 mt-1">1-2km: 30 | 2-3km: 40 | 3-4km: 50 | 4-5km: 60</p>
+                </div>
+
+                <div class="space-y-3 pt-4 border-t border-slate-700">
+                    <input type="text" id="pick-name" placeholder="Your Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none">
+                    <input type="tel" id="pick-phone" placeholder="Mobile Number" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none">
+                    <textarea id="pick-instr" placeholder="Special Instructions (Optional)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none h-20"></textarea>
+                </div>
+
+                <button onclick="sendWhatsApp('pick')" class="btn-gradient w-full py-4 rounded-xl font-bold text-black flex items-center justify-center gap-2">
+                    <i data-lucide="send"></i> Order via WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <section id="section-food" class="hidden glass-card p-6 mb-6">
+            <div class="text-center mb-6">
+                <p class="text-amber-500 italic mb-1">"ಹೋಟೆಲ್ ಹರ್ಷ ವತಿಯಿಂದ ನೇರವಾಗಿ ನಿಮ್ಮ ಮನೆಗೆ"</p>
+                <h2 class="text-3xl font-black tracking-tighter text-white">NAMMA KOLLEGALA</h2>
+            </div>
+
+            <div class="space-y-4">
+                <input type="text" id="food-name" placeholder="Full Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none">
+                <input type="tel" id="food-phone" placeholder="Mobile Number" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none">
+                <textarea id="food-items" placeholder="List items you want (e.g. 2 Idli, 1 Vada)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none h-24"></textarea>
+                
+                <div class="relative">
+                    <label class="block text-sm text-gray-400 mb-1">Your Delivery Location</label>
+                    <input type="text" id="food-loc" placeholder="Auto capturing..." class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 pr-10 outline-none">
+                    <button onclick="getLocation('food-loc')" class="absolute right-3 top-9 text-green-500">
+                        <i data-lucide="navigation" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="bg-slate-900 p-4 rounded-xl border border-dashed border-green-500/30">
+                    <p class="text-sm text-gray-400">Delivery Charge (from Choudeshwari Road)</p>
+                    <p class="text-2xl font-bold text-green-500" id="food-price">₹ --</p>
+                </div>
+
+                <div class="bg-amber-900/20 p-4 rounded-xl border border-amber-500/20">
+                    <p class="text-xs text-amber-500 font-bold mb-2">PAYMENT METHOD</p>
+                    <a href="upi://pay?pa=9448167849@ptyes&pn=NammaKollegala&cu=INR" class="flex items-center justify-center gap-2 bg-white text-black py-2 rounded-lg font-bold text-sm">
+                        <i data-lucide="smartphone"></i> Pay via UPI (9448167849@ptyes)
+                    </a>
+                </div>
+
+                <button onclick="sendWhatsApp('food')" class="btn-gradient w-full py-4 rounded-xl font-bold text-black flex items-center justify-center gap-2 mt-4">
+                    <i data-lucide="message-circle"></i> Place Order via WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <footer class="text-center text-xs text-gray-500 mt-10 space-y-2">
+            <p>© 2025 ನಿಮ್ಮ ಮನೆವರೆಗೆ | ನಮ್ಮ ಕೊಳ್ಳೇಗಾಲ ನಮ್ಮ ಹೆಮ್ಮೆ</p>
+            <p>Experience authentic cuisine delivered to your doorstep. Our mission is to bring the taste of Kollegala to your home with premium quality.</p>
+        </footer>
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Section Switching
+        function switchSection(type) {
+            const pickSection = document.getElementById('section-pick');
+            const foodSection = document.getElementById('section-food');
+            const pickTab = document.getElementById('tab-pick');
+            const foodTab = document.getElementById('tab-food');
+
+            if (type === 'pick') {
+                pickSection.classList.remove('hidden');
+                foodSection.classList.add('hidden');
+                pickTab.classList.add('active-tab');
+                foodTab.classList.remove('active-tab');
+            } else {
+                pickSection.classList.add('hidden');
+                foodSection.classList.remove('hidden');
+                pickTab.classList.remove('active-tab');
+                foodTab.classList.add('active-tab');
+            }
+        }
+
+        // Location Logic (Mock Distance for demo)
+        function getLocation(inputId) {
+            const input = document.getElementById(inputId);
+            input.value = "Locating...";
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    input.value = `📍 Current Location (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+                    
+                    // Simulate price based on distance logic
+                    // In a real app, use Google Distance Matrix API
+                    const randomDist = Math.floor(Math.random() * 5) + 1; 
+                    calculatePrice(randomDist, inputId.includes('pick') ? 'pick-price' : 'food-price');
+                }, () => {
+                    input.value = "Kollegala Main Town";
+                    calculatePrice(2, inputId.includes('pick') ? 'pick-price' : 'food-price');
+                });
+            }
+        }
+
+        function calculatePrice(km, displayId) {
+            let price = 30;
+            if (km > 1) price = 30;
+            if (km > 2) price = 40;
+            if (km > 3) price = 50;
+            if (km > 4) price = 60;
+            document.getElementById(displayId).innerText = `₹ ${price}`;
+        }
+
+        // WhatsApp Integration
+        function sendWhatsApp(type) {
+            const phone = "9448167849";
+            let message = "";
+
+            if (type === 'pick') {
+                const name = document.getElementById('pick-name').value;
+                const pPhone = document.getElementById('pick-phone').value;
+                const origin = document.getElementById('pick-origin').value;
+                const dest = document.getElementById('pick-dest').value;
+                const price = document.getElementById('pick-price').innerText;
+                const instr = document.getElementById('pick-instr').value;
+
+                message = `*PICK & DROP ORDER*%0A` +
+                          `Name: ${name}%0A` +
+                          `Phone: ${pPhone}%0A` +
+                          `From: ${origin}%0A` +
+                          `To: ${dest}%0A` +
+                          `Price: ${price}%0A` +
+                          `Notes: ${instr}`;
+            } else {
+                const name = document.getElementById('food-name').value;
+                const fPhone = document.getElementById('food-phone').value;
+                const items = document.getElementById('food-items').value;
+                const loc = document.getElementById('food-loc').value;
+                const price = document.getElementById('food-price').innerText;
+
+                message = `*HOME FOOD ORDER*%0A` +
+                          `Name: ${name}%0A` +
+                          `Phone: ${fPhone}%0A` +
+                          `Items: ${items}%0A` +
+                          `Location: ${loc}%0A` +
+                          `Delivery: ${price}`;
+            }
+
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
